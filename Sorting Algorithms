@@ -1,0 +1,144 @@
+#include <iostream>
+#include <vector>
+#include <chrono>
+using namespace std;
+
+class SortingAlgorithms {
+public:
+    // Bubble Sort
+    void bubbleSort(vector<int>& arr) {
+        int n = arr.size();
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - i - 1; j++) {
+                if (arr[j] > arr[j + 1]) {
+                    swap(arr[j], arr[j + 1]);
+                }
+            }
+        }
+    }
+
+    // Selection Sort
+    void selectionSort(vector<int>& arr) {
+        int n = arr.size();
+        for (int i = 0; i < n - 1; i++) {
+            int minIdx = i;
+            for (int j = i + 1; j < n; j++) {
+                if (arr[j] < arr[minIdx]) {
+                    minIdx = j;
+                }
+            }
+            swap(arr[i], arr[minIdx]);
+        }
+    }
+
+    // Insertion Sort
+    void insertionSort(vector<int>& arr) {
+        int n = arr.size();
+        for (int i = 1; i < n; i++) {
+            int key = arr[i];
+            int j = i - 1;
+            while (j >= 0 && arr[j] > key) {
+                arr[j + 1] = arr[j];
+                j--;
+            }
+            arr[j + 1] = key;
+        }
+    }
+
+    // Quick Sort
+    int partition(vector<int>& arr, int low, int high) {
+        int pivot = arr[high];
+        int i = low - 1;
+        for (int j = low; j < high; j++) {
+            if (arr[j] <= pivot) {
+                i++;
+                swap(arr[i], arr[j]);
+            }
+        }
+        swap(arr[i + 1], arr[high]);
+        return i + 1;
+    }
+
+    void quickSort(vector<int>& arr, int low, int high) {
+        if (low < high) {
+            int pi = partition(arr, low, high);
+            quickSort(arr, low, pi - 1);
+            quickSort(arr, pi + 1, high);
+        }
+    }
+
+    // Merge Sort
+    void merge(vector<int>& arr, int left, int mid, int right) {
+        vector<int> L(arr.begin() + left, arr.begin() + mid + 1);
+        vector<int> R(arr.begin() + mid + 1, arr.begin() + right + 1);
+
+        int i = 0, j = 0, k = left;
+        while (i < L.size() && j < R.size()) {
+            if (L[i] <= R[j]) {
+                arr[k++] = L[i++];
+            } else {
+                arr[k++] = R[j++];
+            }
+        }
+        while (i < L.size()) arr[k++] = L[i++];
+        while (j < R.size()) arr[k++] = R[j++];
+    }
+
+    void mergeSort(vector<int>& arr, int left, int right) {
+        if (left < right) {
+            int mid = left + (right - left) / 2;
+            mergeSort(arr, left, mid);
+            mergeSort(arr, mid + 1, right);
+            merge(arr, left, mid, right);
+        }
+    }
+
+    // Display array
+    void display(const vector<int>& arr) {
+        for (int num : arr) {
+            cout << num << " ";
+        }
+        cout << endl;
+    }
+};
+
+int main() {
+    SortingAlgorithms sort;
+    vector<int> arr = {64, 34, 25, 12, 22, 11, 90};
+    vector<int> temp;
+
+    cout << "Original Array: ";
+    sort.display(arr);
+
+    // Bubble Sort
+    temp = arr;
+    sort.bubbleSort(temp);
+    cout << "Bubble Sort: ";
+    sort.display(temp);
+
+    // Selection Sort
+    temp = arr;
+    sort.selectionSort(temp);
+    cout << "Selection Sort: ";
+    sort.display(temp);
+
+    // Insertion Sort
+    temp = arr;
+    sort.insertionSort(temp);
+    cout << "Insertion Sort: ";
+    sort.display(temp);
+
+    // Quick Sort
+    temp = arr;
+    sort.quickSort(temp, 0, temp.size() - 1);
+    cout << "Quick Sort: ";
+    sort.display(temp);
+
+    // Merge Sort
+    temp = arr;
+    sort.mergeSort(temp, 0, temp.size() - 1);
+    cout << "Merge Sort: ";
+    sort.display(temp);
+
+    return 0;
+}
